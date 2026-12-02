@@ -1,3 +1,4 @@
+mod connections;
 mod cookies;
 mod device_identity;
 mod device_verification;

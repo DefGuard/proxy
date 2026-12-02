@@ -7,4 +7,6 @@
 .env
 .DS_Store
 certs
-/.task
+
+# Task checksum cache
+.task/

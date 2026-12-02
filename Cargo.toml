@@ -1,6 +1,6 @@
 [package]
 name = "defguard-proxy"
-version = "2.2.0"
+version = "2.2.1"
 edition = "2024"
 license = "Apache-2.0"
 repository = "https://github.com/DefGuard/proxy"
@@ -19,7 +19,7 @@ axum-extra = { version = "0.12", features = [
     "cookie-private",
     "typed-header",
 ] }
-axum-server = { version = "0.8", features = ["tls-rustls"] }
+axum-server = { version = "0.9.2", features = ["tls-rustls"] }
 # match axum-extra -> cookies
 cookie = "0.18.1"
 time = { version = "0.3", default-features = false }
