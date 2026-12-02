@@ -9,6 +9,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         // These types contain sensitive data.
         .skip_debug([
             "ActivateUserRequest",
+            "AttestationFinishRequest",
+            "AttestationStartRequest",
+            "AttestationStartResponse",
             "AuthInfoResponse",
             "AuthenticateRequest",
             "AuthenticateResponse",
@@ -43,6 +46,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             "MfaFido2Challenge",
             "DeviceConfig",
             "DeviceConfigResponse",
+            "DeviceVerificationStartRequest",
+            "DeviceVerificationStartResponse",
+            "DeviceVerificationStatusRequest",
             "DevicePostureCheckRequest",
             "InstanceInfoResponse",
             "NewDevice",
