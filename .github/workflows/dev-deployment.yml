@@ -1,0 +1,26 @@
+name: Deploy to DEV environment
+permissions:
+  contents: read
+on:
+  workflow_call:
+
+jobs:
+  deploy-dev:
+    runs-on: [self-hosted, Linux, X64]
+    environment: DEV
+    if: ${{ github.event_name != 'pull_request' && (github.ref_name == 'dev' || startsWith(github.ref_name, 'release/'))}}
+    env:
+      KUBE_HOST: ${{ secrets.KUBE_HOST }}
+      KUBE_CERTIFICATE: ${{ secrets.KUBE_CERTIFICATE }}
+      KUBE_TOKEN: ${{ secrets.KUBE_TOKEN }}
+    steps:
+      - name: Add SHORT_SHA env variable
+        run: echo "SHORT_SHA=`echo ${GITHUB_SHA} | cut -c1-7`" >> $GITHUB_ENV
+      - name: Deploy new image version
+        uses: actions-hub/kubectl@2639090a038d46a3b9b98b220ae0837676ded8b7 # v1.34.3
+        with:
+          args: --namespace defguard-dev set image statefulset/defguard-proxy defguard-proxy=ghcr.io/defguard/defguard-proxy:sha-${{ env.SHORT_SHA }}
+      - name: Verify deployment rollout
+        uses: actions-hub/kubectl@2639090a038d46a3b9b98b220ae0837676ded8b7 # v1.34.3
+        with:
+          args: --namespace defguard-dev rollout status statefulset/defguard-proxy --timeout=5m
