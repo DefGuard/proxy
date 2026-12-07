@@ -35,16 +35,16 @@ pub(crate) mod generated {
         }
 
         pub(crate) mod enterprise {
+            pub(crate) mod attestation {
+                pub(crate) mod v2 {
+                    tonic::include_proto!("defguard.enterprise.attestation.v2");
+                }
+            }
+
             pub(crate) mod posture {
                 pub mod v2 {
                     tonic::include_proto!("defguard.enterprise.posture.v2");
                 }
-            }
-        }
-
-        pub(crate) mod device_identity {
-            pub(crate) mod v2 {
-                tonic::include_proto!("defguard.device_identity.v2");
             }
         }
 

@@ -4,7 +4,9 @@ use serde::Deserialize;
 
 use crate::{
     error::ApiError,
-    generated::defguard::device_identity::v2::{AttestationChallengeSolution, AttestationIdentity},
+    generated::defguard::enterprise::attestation::v2::{
+        AttestationChallengeSolution, AttestationIdentity,
+    },
     handlers::{enrollment_token, get_core_response},
     http::AppState,
     proto::{

@@ -10,7 +10,7 @@ use tower::ServiceExt;
 
 use super::support::{app_with_fake_core, post_json};
 use crate::{
-    generated::defguard::device_identity::v2::{
+    generated::defguard::enterprise::attestation::v2::{
         AppleAssertion, AppleAttestationIdentity, AppleEvidence, AttestationChallenge,
         AttestationChallengeSolution, AttestationIdentity, AttestationStatus, CredentialChallenge,
         IdentityErrorCode, IdentityState, PossessionChallenge, PossessionChallengeSolution,
