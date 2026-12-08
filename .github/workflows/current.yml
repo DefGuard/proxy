@@ -22,6 +22,18 @@ jobs:
         type=ref,event=branch
         type=sha
 
+  trigger-dev-deploy:
+    needs: build-current
+    if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/dev' }}
+    uses: ./.github/workflows/dev-deployment.yml
+    secrets: inherit
+
+  trigger-staging-deploy:
+    needs: build-current
+    if: ${{ github.event_name != 'pull_request' && startsWith(github.ref_name, 'release/') }}
+    uses: ./.github/workflows/staging-deployment.yml
+    secrets: inherit
+
   deploy-stable:
     needs: build-current
     if: github.event_name == 'push' && startsWith(github.ref_name, 'stable/2.')
