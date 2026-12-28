@@ -74,6 +74,7 @@ ignore = [
     { id = "RUSTSEC-2026-0387", reason = "Transitive dependency of jsonwebtoken" },
     { id = "RUSTSEC-2026-0542", reason = "Humantime lib unmaintained" },
     { id = "RUSTSEC-2026-0543", reason = "chrono lib unmaintained" },
+    { id = "RUSTSEC-2026-0620", reason = "curve25519-dalek 4.x has no patched release; the affected AVX-512 backend needs a nightly compiler and we build with stable" },
 
 ]
 # If this is true, then cargo deny will use the git executable to fetch advisory database.
