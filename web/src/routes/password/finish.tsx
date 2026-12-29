@@ -7,8 +7,6 @@ const RouteComponent = () => {
     <PageInfo
       title={m.password_end_title()}
       subtitle={m.password_end_subtitle()}
-      link="/"
-      linkText={m.password_end_link()}
     />
   );
 };
